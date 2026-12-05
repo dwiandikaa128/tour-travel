@@ -1,0 +1,3 @@
+# Konfigurasi deploy static site untuk Netlify (tanpa build step)
+[build]
+  publish = "."

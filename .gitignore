@@ -1,0 +1,12 @@
+# Dependensi & build artifacts (jika suatu saat digunakan)
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# File sistem operasi & editor
+.DS_Store
+Thumbs.db
+*.log

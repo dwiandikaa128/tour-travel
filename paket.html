@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Paket Wisata — NusantaraTrip</title>
+  <meta name="description" content="Jelajahi seluruh paket tour dan travel aktif dari NusantaraTrip. Filter berdasarkan destinasi dan temukan liburan impian Anda." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'whatsapp': '#15803D',
+            'on-whatsapp': '#FFFFFF',
+            'status-pending-bg': '#FEF3C7',
+            'status-pending-text': '#92400E',
+            'status-confirmed-bg': '#D1FAE5',
+            'status-confirmed-text': '#065F46',
+            'status-completed-bg': '#E0F2FE',
+            'status-completed-text': '#075985',
+            'status-cancelled-bg': '#FEE2E2',
+            'status-cancelled-text': '#991B1B',
+            'light-primary': '#0077B6',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#005F92',
+            'light-on-primary-container': '#E0F2FE',
+            'light-secondary': '#059669',
+            'light-on-secondary': '#1C1C1C',
+            'light-secondary-container': '#D1FAE5',
+            'light-on-secondary-container': '#065F46',
+            'light-tertiary': '#703D11',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDCC5',
+            'light-on-tertiary-container': '#4F2500',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F7FAFA',
+            'light-on-background': '#181C1D',
+            'light-surface': '#F7FAFA',
+            'light-surface-dim': '#D7DADB',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F1F4F4',
+            'light-surface-container': '#EBEEEE',
+            'light-surface-container-high': '#E6E9E9',
+            'light-surface-container-highest': '#E0E3E3',
+            'light-on-surface': '#181C1D',
+            'light-surface-variant': '#DAE4E6',
+            'light-on-surface-variant': '#3F494A',
+            'light-outline': '#6F797A',
+            'light-outline-variant': '#BEC8CA',
+            'light-inverse-surface': '#2D3132',
+            'light-inverse-on-surface': '#EEF1F1',
+            'light-inverse-primary': '#85D3DC',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Sans"', 'sans-serif'],
+            'headline': ['"Instrument Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['19px', { lineHeight: '27px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-hidden">
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <main class="flex-1">
+    <!-- Header Halaman -->
+    <section class="bg-gradient-to-b from-light-surface to-light-surface-container-lowest border-b border-light-outline-variant/30 py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="inline-flex items-center self-start gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/15">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">luggage</span>
+          <span class="font-label text-label-sm">Katalog Perjalanan</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">
+          Semua Paket Wisata
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+          Temukan pilihan paket wisata aktif ke berbagai destinasi unggulan di Indonesia dengan harga transparan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bar Pencarian & Filter -->
+    <section class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl -mt-7 relative z-10">
+      <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-md p-gutter-md sm:p-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+          <div class="md:col-span-7 relative flex items-center">
+            <label for="search-package" class="sr-only">Cari paket wisata</label>
+            <span class="material-symbols-outlined absolute left-4 text-light-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">search</span>
+            <input
+              type="text"
+              id="search-package"
+              placeholder="Cari nama paket atau kata kunci..."
+              class="w-full bg-light-surface-container-low border border-light-outline-variant/60 rounded-full pl-11 pr-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
+            />
+          </div>
+
+          <div class="md:col-span-5">
+            <label for="filter-destination" class="sr-only">Filter destinasi</label>
+            <select
+              id="filter-destination"
+              class="w-full bg-light-surface-container-low border border-light-outline-variant/60 rounded-full px-4 py-2.5 text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
+            >
+              <option value="">Semua Destinasi</option>
+            </select>
+          </div>
+        </div>
+        <p id="packages-count" class="mt-3 font-label text-label-sm text-light-on-surface-variant">Memuat paket...</p>
+      </div>
+    </section>
+
+    <!-- Daftar Paket -->
+    <section class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-10 lg:py-12">
+      <div id="packages-list-container"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Floating WhatsApp -->
+  <div id="floating-wa-container"></div>
+
+  <script type="module">
+    import { initPackagesPage } from "./js/public.js";
+    initPackagesPage();
+  </script>
+</body>
+</html>

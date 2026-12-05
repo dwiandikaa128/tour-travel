@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Paket Wisata - Admin NusantaraTrip</title>
+  <meta name="description" content="Kelola daftar paket wisata NusantaraTrip, tambah, edit, aktif/nonaktif, dan upload gambar." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen overflow-x-hidden">
+  <!-- Sidebar Admin -->
+  <div id="admin-sidebar-container"></div>
+
+  <!-- Konten Utama -->
+  <div class="lg:pl-64 min-h-screen flex flex-col min-w-0">
+    <div id="admin-topbar-container"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 min-w-0">
+      <!-- Bar Aksi & Pencarian Paket -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Semua Paket Wisata</h2>
+          <p id="paket-count" class="text-xs text-slate-500 mt-0.5">Memuat data...</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input
+            type="text"
+            id="filter-paket-search"
+            placeholder="Cari nama atau destinasi..."
+            class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+          <button
+            type="button"
+            id="btn-tambah-paket"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Tambah Paket
+          </button>
+        </div>
+      </section>
+
+      <!-- Tabel Paket -->
+      <section id="paket-table-wrapper"></section>
+    </main>
+  </div>
+
+  <!-- Modal Tambah / Edit Paket -->
+  <div id="paket-form-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 id="paket-modal-title" class="text-lg font-bold text-slate-900">Tambah Paket Wisata</h3>
+        <button type="button" id="btn-close-paket-modal" aria-label="Tutup modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="paket-form" novalidate class="p-6 space-y-5">
+        <input type="hidden" id="pkg-id" />
+        <input type="hidden" id="pkg-image-url" />
+
+        <div id="paket-form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700" role="alert"></div>
+
+        <!-- Upload Gambar & Preview -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <img
+            id="pkg-image-preview"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+            alt="Preview gambar paket"
+            class="w-full sm:w-36 h-28 rounded-xl object-cover border border-slate-200 bg-slate-200 shrink-0"
+          />
+          <div class="flex-1 min-w-0">
+            <label for="pkg-image-file" class="block text-sm font-semibold text-slate-700 mb-1">
+              Gambar Paket Wisata
+            </label>
+            <input
+              type="file"
+              id="pkg-image-file"
+              accept="image/*"
+              class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 cursor-pointer"
+            />
+            <p id="pkg-image-hint" class="mt-1.5 text-xs text-slate-500">
+              Format gambar (JPG, PNG, WebP), maksimal 2 MB.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pkg-name" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Paket <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="pkg-name"
+              required
+              placeholder="Contoh: Pesona Nusa Penida Bali"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+
+          <div>
+            <label for="pkg-slug" class="block text-sm font-semibold text-slate-700 mb-1">
+              Slug URL (Unik) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="pkg-slug"
+              required
+              placeholder="pesona-nusa-penida-bali"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="pkg-destination" class="block text-sm font-semibold text-slate-700 mb-1">
+              Destinasi <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="pkg-destination"
+              required
+              placeholder="Contoh: Bali"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+
+          <div>
+            <label for="pkg-duration" class="block text-sm font-semibold text-slate-700 mb-1">
+              Durasi (Hari) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="number"
+              id="pkg-duration"
+              min="1"
+              step="1"
+              required
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+
+          <div>
+            <label for="pkg-price" class="block text-sm font-semibold text-slate-700 mb-1">
+              Harga (Rp) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="number"
+              id="pkg-price"
+              min="0"
+              step="1000"
+              required
+              placeholder="2500000"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="pkg-short-desc" class="block text-sm font-semibold text-slate-700 mb-1">Deskripsi Singkat</label>
+          <input
+            type="text"
+            id="pkg-short-desc"
+            placeholder="Ringkasan singkat yang tampil di kartu paket..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+
+        <div>
+          <label for="pkg-desc" class="block text-sm font-semibold text-slate-700 mb-1">Deskripsi Lengkap</label>
+          <textarea
+            id="pkg-desc"
+            rows="3"
+            placeholder="Penjelasan lengkap paket wisata..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="pkg-itinerary" class="block text-sm font-semibold text-slate-700 mb-1">
+            Itinerary <span class="text-xs font-normal text-slate-400">(1 baris per hari/kegiatan)</span>
+          </label>
+          <textarea
+            id="pkg-itinerary"
+            rows="3"
+            placeholder="Hari 1: Penjemputan bandara &amp; check-in hotel&#10;Hari 2: Wisata pantai dan snorkeling"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pkg-includes" class="block text-sm font-semibold text-slate-700 mb-1">
+              Sudah Termasuk (Include) <span class="text-xs font-normal text-slate-400">(1 item per baris)</span>
+            </label>
+            <textarea
+              id="pkg-includes"
+              rows="3"
+              placeholder="Hotel bintang 3&#10;Transportasi AC&#10;Tiket masuk wisata"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="pkg-excludes" class="block text-sm font-semibold text-slate-700 mb-1">
+              Belum Termasuk (Exclude) <span class="text-xs font-normal text-slate-400">(1 item per baris)</span>
+            </label>
+            <textarea
+              id="pkg-excludes"
+              rows="3"
+              placeholder="Tiket pesawat PP&#10;Pengeluaran pribadi"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            ></textarea>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" id="pkg-active" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500" checked />
+          <span class="text-sm font-medium text-slate-700">Aktifkan paket (tampilkan di website publik)</span>
+        </label>
+
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
+          <button
+            type="button"
+            id="btn-cancel-paket-modal"
+            class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btn-simpan-paket"
+            class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-bold shadow-sm transition-colors"
+          >
+            Simpan Paket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initAdminPaketPage } from "../js/admin.js";
+    initAdminPaketPage();
+  </script>
+</body>
+</html>

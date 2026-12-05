@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Booking - Admin NusantaraTrip</title>
+  <meta name="description" content="Kelola daftar booking pelanggan, ubah status pemesanan, hubungi via WhatsApp, dan export CSV." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen overflow-x-hidden">
+  <!-- Sidebar Admin -->
+  <div id="admin-sidebar-container"></div>
+
+  <!-- Konten Utama -->
+  <div class="lg:pl-64 min-h-screen flex flex-col min-w-0">
+    <div id="admin-topbar-container"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 min-w-0">
+      <!-- Bar Filter & Export -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Daftar Pemesanan Masuk</h2>
+            <p id="booking-count" class="text-xs text-slate-500 mt-0.5">Memuat data...</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-reset-filter"
+              class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Reset Filter
+            </button>
+            <button
+              type="button"
+              id="btn-export-csv"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="filter-search" class="block text-xs font-semibold text-slate-500 mb-1">Cari Nama / Kode / HP</label>
+            <input
+              type="text"
+              id="filter-search"
+              placeholder="Contoh: TRV- atau Budi"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+
+          <div>
+            <label for="filter-status" class="block text-xs font-semibold text-slate-500 mb-1">Status Booking</label>
+            <select
+              id="filter-status"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            >
+              <option value="">Semua Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-date-from" class="block text-xs font-semibold text-slate-500 mb-1">Berangkat Dari</label>
+            <input
+              type="date"
+              id="filter-date-from"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+
+          <div>
+            <label for="filter-date-to" class="block text-xs font-semibold text-slate-500 mb-1">Berangkat Sampai</label>
+            <input
+              type="date"
+              id="filter-date-to"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabel Booking -->
+      <section id="booking-table-wrapper"></section>
+    </main>
+  </div>
+
+  <!-- Modal Detail Booking -->
+  <div id="booking-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white">
+        <h3 class="text-lg font-bold text-slate-900">Detail Pemesanan</h3>
+        <button type="button" id="btn-close-detail" aria-label="Tutup modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="booking-detail-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initAdminBookingPage } from "../js/admin.js";
+    initAdminBookingPage();
+  </script>
+</body>
+</html>
