@@ -609,21 +609,19 @@ function renderPackageNotFound(container) {
   document.title = "Paket Tidak Ditemukan - NusantaraTrip";
   container.innerHTML = `
     <div class="max-w-xl mx-auto py-12">
-      <div class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 text-center shadow-sm">
-        <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-8 sm:p-10 text-center shadow-sm">
+        <div class="w-16 h-16 rounded-full bg-status-pending-bg text-status-pending-text flex items-center justify-center mx-auto mb-4">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">sentiment_dissatisfied</span>
         </div>
-        <h1 class="text-2xl font-bold text-slate-900">Paket tidak ditemukan</h1>
-        <p class="mt-2 text-sm text-slate-600">
+        <h1 class="font-headline text-headline-md text-light-on-surface">Paket tidak ditemukan</h1>
+        <p class="mt-2 font-body text-body-md text-light-on-surface-variant">
           Paket wisata yang Anda cari mungkin sudah tidak tersedia atau alamat tautan tidak valid.
         </p>
-        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a href="paket.html" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition-colors">
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-gutter-sm">
+          <a href="paket.html" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
             Lihat Semua Paket
           </a>
-          <a href="index.html" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+          <a href="index.html" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-light-surface-container hover:bg-light-surface-container-high text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
             Ke Beranda
           </a>
         </div>
@@ -685,51 +683,47 @@ export function initDetailPage() {
                 const label = matchHari ? escapeHTML(matchHari[1].replace(/[:\-]$/, "")) : `Hari ${idx + 1}`;
                 const isi = matchHari ? escapeHTML(matchHari[2]) : escapeHTML(item);
                 return `
-                  <li class="flex gap-4">
+                  <li class="flex gap-gutter-md">
                     <div class="flex flex-col items-center">
-                      <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold whitespace-nowrap">
+                      <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap">
                         ${label}
                       </span>
-                      ${idx < itineraryList.length - 1 ? '<span class="w-px flex-1 bg-slate-200 my-1"></span>' : ""}
+                      ${idx < itineraryList.length - 1 ? '<span class="w-px flex-1 bg-light-outline-variant/50 my-1.5"></span>' : ""}
                     </div>
-                    <p class="text-sm text-slate-700 leading-relaxed pb-4">${isi}</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed pb-4">${isi}</p>
                   </li>
                 `;
               })
               .join("")
-          : '<p class="text-sm text-slate-500">Rincian itinerary akan diinformasikan oleh tim kami saat konfirmasi.</p>';
+          : '<p class="font-body text-body-md text-light-on-surface-variant">Rincian itinerary akan diinformasikan oleh tim kami saat konfirmasi.</p>';
 
       const includesHTML =
         includeList.length > 0
           ? includeList
               .map(
                 (item) => `
-                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
-                    <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+                  <li class="flex items-start gap-2.5 font-body text-body-md text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-secondary text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
                     <span>${escapeHTML(item)}</span>
                   </li>
                 `
               )
               .join("")
-          : '<li class="text-sm text-slate-500">Belum ada rincian fasilitas termasuk.</li>';
+          : '<li class="font-body text-body-md text-light-on-surface-variant">Belum ada rincian fasilitas termasuk.</li>';
 
       const excludesHTML =
         excludeList.length > 0
           ? excludeList
               .map(
                 (item) => `
-                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
-                    <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                  <li class="flex items-start gap-2.5 font-body text-body-md text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-error text-[18px] shrink-0 mt-0.5" aria-hidden="true">cancel</span>
                     <span>${escapeHTML(item)}</span>
                   </li>
                 `
               )
               .join("")
-          : '<li class="text-sm text-slate-500">Tidak ada pengecualian tambahan.</li>';
+          : '<li class="font-body text-body-md text-light-on-surface-variant">Tidak ada pengecualian tambahan.</li>';
 
       const waTanyaLink = buatLinkWhatsApp(
         WA_NUMBER,
@@ -738,20 +732,20 @@ export function initDetailPage() {
 
       container.innerHTML = `
         <!-- Breadcrumb -->
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
-          <a href="index.html" class="hover:text-teal-700 transition-colors">Beranda</a>
+        <nav class="flex items-center gap-2 font-label text-label-sm text-light-on-surface-variant mb-6" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-light-primary transition-colors">Beranda</a>
           <span>/</span>
-          <a href="paket.html" class="hover:text-teal-700 transition-colors">Paket Wisata</a>
+          <a href="paket.html" class="hover:text-light-primary transition-colors">Paket Wisata</a>
           <span>/</span>
-          <span class="text-slate-800 font-medium truncate">${nama}</span>
+          <span class="text-light-on-surface truncate">${nama}</span>
         </nav>
 
         <!-- Hero Gambar & Info Utama -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
           <!-- Kolom Kiri (2/3): Gambar, Deskripsi, Itinerary, Include/Exclude -->
-          <div class="lg:col-span-2 space-y-8">
-            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-              <div class="relative aspect-[16/9] bg-slate-200">
+          <div class="lg:col-span-2 space-y-6">
+            <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 overflow-hidden shadow-sm">
+              <div class="relative aspect-[16/9] bg-light-surface-container">
                 <img
                   src="${imgUrl}"
                   alt="${nama}"
@@ -759,35 +753,28 @@ export function initDetailPage() {
                   class="w-full h-full object-cover"
                 />
                 <div class="absolute top-4 left-4 flex flex-wrap gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur text-xs font-bold text-teal-700 shadow-sm">
-                    <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
+                  <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 font-label text-label-sm text-light-primary shadow-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
                     ${destinasi}
                   </span>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur text-xs font-semibold text-white">
-                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+                  <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-secondary-container font-label text-label-sm text-light-on-secondary-container shadow-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
                     ${durasi} Hari
                   </span>
                 </div>
               </div>
 
               <div class="p-6 sm:p-8">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${nama}</h1>
-                <p class="mt-4 text-slate-600 leading-relaxed whitespace-pre-line">${deskripsi}</p>
+                <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">${nama}</h1>
+                <p class="mt-4 font-body text-body-lg text-light-on-surface-variant whitespace-pre-line">${deskripsi}</p>
               </div>
             </div>
 
             <!-- Itinerary -->
-            <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-              <h2 class="text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
-                <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 inline-flex items-center justify-center">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                  </svg>
+            <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 sm:p-8 shadow-sm">
+              <h2 class="font-title text-title-lg text-light-on-surface mb-5 flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
                 </span>
                 Rencana Perjalanan (Itinerary)
               </h2>
@@ -797,10 +784,12 @@ export function initDetailPage() {
             </section>
 
             <!-- Include & Exclude -->
-            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 inline-flex items-center justify-center text-sm font-bold">&check;</span>
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 shadow-sm">
+                <h2 class="font-title text-title-md text-light-on-surface mb-4 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </span>
                   Sudah Termasuk (Include)
                 </h2>
                 <ul class="space-y-2.5">
@@ -808,9 +797,11 @@ export function initDetailPage() {
                 </ul>
               </div>
 
-              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 inline-flex items-center justify-center text-sm font-bold">&times;</span>
+              <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 shadow-sm">
+                <h2 class="font-title text-title-md text-light-on-surface mb-4 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-light-error-container text-light-on-error-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                  </span>
                   Belum Termasuk (Exclude)
                 </h2>
                 <ul class="space-y-2.5">
@@ -822,51 +813,50 @@ export function initDetailPage() {
 
           <!-- Kolom Kanan (1/3): Kartu Pemesanan Sticky -->
           <aside class="lg:sticky lg:top-24">
-            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-md">
-              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
+            <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 shadow-md">
+              <span class="inline-block font-label text-label-sm text-light-on-secondary-container bg-light-secondary-container px-3 py-1 rounded-full">
                 Harga Paket
               </span>
               <div class="mt-3 flex items-baseline gap-1.5">
-                <span class="text-3xl font-extrabold text-slate-900">${harga}</span>
-                <span class="text-sm text-slate-500">/ peserta</span>
+                <span class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">${harga}</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">/ peserta</span>
               </div>
 
-              <dl class="mt-5 pt-5 border-t border-slate-100 space-y-3 text-sm">
+              <dl class="mt-5 pt-5 border-t border-light-surface-container space-y-3 font-body text-body-md">
                 <div class="flex items-center justify-between">
-                  <dt class="text-slate-500">Destinasi</dt>
-                  <dd class="font-semibold text-slate-800">${destinasi}</dd>
+                  <dt class="text-light-on-surface-variant">Destinasi</dt>
+                  <dd class="font-semibold text-light-on-surface">${destinasi}</dd>
                 </div>
                 <div class="flex items-center justify-between">
-                  <dt class="text-slate-500">Durasi Wisata</dt>
-                  <dd class="font-semibold text-slate-800">${durasi} Hari</dd>
+                  <dt class="text-light-on-surface-variant">Durasi Wisata</dt>
+                  <dd class="font-semibold text-light-on-surface">${durasi} Hari</dd>
                 </div>
                 <div class="flex items-center justify-between">
-                  <dt class="text-slate-500">Konfirmasi</dt>
-                  <dd class="font-semibold text-emerald-600">Langsung via WhatsApp</dd>
+                  <dt class="text-light-on-surface-variant">Konfirmasi</dt>
+                  <dd class="font-semibold text-light-secondary">Langsung via WhatsApp</dd>
                 </div>
               </dl>
 
               <div class="mt-6 space-y-3">
                 <a
                   href="booking.html?slug=${slugEncoded}"
-                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow-sm shadow-amber-500/20 transition-colors"
+                  class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change"
                 >
-                  Pesan Sekarang
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
+                  <span>Pesan Sekarang</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                 </a>
                 <a
                   href="${escapeHTML(waTanyaLink)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-sm transition-colors"
+                  class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg transition-colors duration-state-change"
                 >
-                  Tanya Admin via WhatsApp
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span>Tanya Admin via WhatsApp</span>
                 </a>
               </div>
 
-              <p class="mt-4 text-xs text-slate-400 text-center">
+              <p class="mt-4 font-label text-label-sm text-light-on-surface-variant text-center">
                 Tanpa perlu membuat akun. Isi form singkat lalu konfirmasi langsung dengan tim kami.
               </p>
             </div>
@@ -934,27 +924,27 @@ export function initBookingPage() {
 
       container.innerHTML = `
         <!-- Breadcrumb -->
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
-          <a href="index.html" class="hover:text-teal-700 transition-colors">Beranda</a>
+        <nav class="flex items-center gap-2 font-label text-label-sm text-light-on-surface-variant mb-6" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-light-primary transition-colors">Beranda</a>
           <span>/</span>
-          <a href="detail.html?slug=${slugEncoded}" class="hover:text-teal-700 transition-colors truncate max-w-[180px] sm:max-w-xs">${namaPaket}</a>
+          <a href="detail.html?slug=${slugEncoded}" class="hover:text-light-primary transition-colors truncate max-w-[180px] sm:max-w-xs">${namaPaket}</a>
           <span>/</span>
-          <span class="text-slate-800 font-medium">Formulir Booking</span>
+          <span class="text-light-on-surface truncate">Formulir Booking</span>
         </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <!-- Form Pemesanan -->
-          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 sm:p-8 shadow-sm">
             <div class="mb-6">
-              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Langkah Pemesanan</span>
-              <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">Lengkapi Data Pemesan</h1>
-              <p class="mt-1.5 text-sm text-slate-600">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Langkah Pemesanan</span>
+              <h1 class="mt-1 font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Lengkapi Data Pemesan</h1>
+              <p class="mt-1.5 font-body text-body-md text-light-on-surface-variant">
                 Isi data di bawah ini dengan benar. Setelah dikirim, Anda akan mendapatkan kode booking untuk konfirmasi via WhatsApp.
               </p>
             </div>
 
             <!-- Banner Error Validasi / Submit -->
-            <div id="booking-error-banner" class="hidden mb-6 rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-800" role="alert"></div>
+            <div id="booking-error-banner" class="hidden mb-6 rounded-lg bg-light-error-container border border-light-error/30 p-4 font-body text-body-md text-light-on-error-container" role="alert"></div>
 
             <form id="booking-form" novalidate class="space-y-5">
               <!-- Honeypot Anti-Spam (tersembunyi dari pengguna normal) -->
@@ -964,8 +954,8 @@ export function initBookingPage() {
               </div>
 
               <div>
-                <label for="customer_name" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Nama Lengkap <span class="text-rose-500">*</span>
+                <label for="customer_name" class="block font-label text-label-lg text-light-on-surface mb-1.5">
+                  Nama Lengkap <span class="text-light-error">*</span>
                 </label>
                 <input
                   type="text"
@@ -973,14 +963,14 @@ export function initBookingPage() {
                   name="customer_name"
                   required
                   placeholder="Contoh: Budi Santoso"
-                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                  class="w-full px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
                 />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Nomor WhatsApp <span class="text-rose-500">*</span>
+                  <label for="phone" class="block font-label text-label-lg text-light-on-surface mb-1.5">
+                    Nomor WhatsApp <span class="text-light-error">*</span>
                   </label>
                   <input
                     type="tel"
@@ -988,29 +978,29 @@ export function initBookingPage() {
                     name="phone"
                     required
                     placeholder="081234567890"
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                    class="w-full px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
                   />
-                  <p class="mt-1 text-xs text-slate-400">Gunakan awalan 08xx atau 62xx.</p>
+                  <p class="mt-1 font-label text-label-sm text-light-on-surface-variant">Gunakan awalan 08xx atau 62xx.</p>
                 </div>
 
                 <div>
-                  <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Email <span class="text-slate-400 font-normal">(Opsional)</span>
+                  <label for="email" class="block font-label text-label-lg text-light-on-surface mb-1.5">
+                    Email <span class="text-light-on-surface-variant font-normal">(Opsional)</span>
                   </label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     placeholder="nama@email.com"
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                    class="w-full px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
                   />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="travel_date" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Tanggal Berangkat <span class="text-rose-500">*</span>
+                  <label for="travel_date" class="block font-label text-label-lg text-light-on-surface mb-1.5">
+                    Tanggal Berangkat <span class="text-light-error">*</span>
                   </label>
                   <input
                     type="date"
@@ -1018,13 +1008,13 @@ export function initBookingPage() {
                     name="travel_date"
                     min="${todayISO}"
                     required
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                    class="w-full px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
                   />
                 </div>
 
                 <div>
-                  <label for="participants" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Jumlah Peserta <span class="text-rose-500">*</span>
+                  <label for="participants" class="block font-label text-label-lg text-light-on-surface mb-1.5">
+                    Jumlah Peserta <span class="text-light-error">*</span>
                   </label>
                   <input
                     type="number"
@@ -1034,28 +1024,28 @@ export function initBookingPage() {
                     step="1"
                     value="1"
                     required
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                    class="w-full px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="notes" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Catatan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span>
+                <label for="notes" class="block font-label text-label-lg text-light-on-surface mb-1.5">
+                  Catatan Tambahan <span class="text-light-on-surface-variant font-normal">(Opsional)</span>
                 </label>
                 <textarea
                   id="notes"
                   name="notes"
                   rows="3"
                   placeholder="Contoh: Lokasi penjemputan, permintaan makanan khusus, atau kebutuhan anak."
-                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                  class="w-full px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/30 focus:border-light-primary"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
                 id="btn-submit-booking"
-                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-sm transition-colors"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary hover:bg-light-primary-container disabled:bg-light-surface-dim disabled:cursor-not-allowed text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change"
               >
                 Kirim Pemesanan
               </button>
@@ -1064,39 +1054,39 @@ export function initBookingPage() {
 
           <!-- Ringkasan Paket & Total Harga Live -->
           <aside class="lg:col-span-5 lg:sticky lg:top-24">
-            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md">
-              <div class="aspect-[16/9] bg-slate-200 relative">
+            <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 overflow-hidden shadow-md">
+              <div class="aspect-[16/9] bg-light-surface-container relative">
                 <img
                   src="${imgUrl}"
                   alt="${namaPaket}"
                   onerror="this.src='${FALLBACK_IMAGE}';this.onerror=null;"
                   class="w-full h-full object-cover"
                 />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-xs font-bold text-teal-700 shadow-sm">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-lowest/95 font-label text-label-sm text-light-primary shadow-sm">
                   ${destinasi}
                 </span>
               </div>
 
               <div class="p-6">
-                <h2 class="text-lg font-extrabold text-slate-900">${namaPaket}</h2>
-                <p class="mt-1 text-xs text-slate-500 font-medium">Durasi: ${durasi} Hari</p>
+                <h2 class="font-title text-title-lg text-light-on-surface">${namaPaket}</h2>
+                <p class="mt-1 font-label text-label-sm text-light-on-surface-variant">Durasi: ${durasi} Hari</p>
 
-                <dl class="mt-5 pt-5 border-t border-slate-100 space-y-3 text-sm">
+                <dl class="mt-5 pt-5 border-t border-light-surface-container space-y-3 font-body text-body-md">
                   <div class="flex items-center justify-between">
-                    <dt class="text-slate-500">Harga per peserta</dt>
-                    <dd class="font-semibold text-slate-800">${escapeHTML(formatRupiah(hargaSatuan))}</dd>
+                    <dt class="text-light-on-surface-variant">Harga per peserta</dt>
+                    <dd class="font-semibold text-light-on-surface tabular-nums">${escapeHTML(formatRupiah(hargaSatuan))}</dd>
                   </div>
                   <div class="flex items-center justify-between">
-                    <dt class="text-slate-500">Jumlah peserta</dt>
-                    <dd class="font-semibold text-slate-800"><span id="live-participants">1</span> orang</dd>
+                    <dt class="text-light-on-surface-variant">Jumlah peserta</dt>
+                    <dd class="font-semibold text-light-on-surface tabular-nums"><span id="live-participants">1</span> orang</dd>
                   </div>
-                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <dt class="font-bold text-slate-900">Estimasi Total Harga</dt>
-                    <dd id="live-total-price" class="text-xl font-extrabold text-teal-700">${escapeHTML(formatRupiah(hargaSatuan))}</dd>
+                  <div class="pt-3 border-t border-light-surface-container flex items-center justify-between">
+                    <dt class="font-bold text-light-on-surface">Estimasi Total Harga</dt>
+                    <dd id="live-total-price" class="font-headline text-title-lg text-light-primary tabular-nums">${escapeHTML(formatRupiah(hargaSatuan))}</dd>
                   </div>
                 </dl>
 
-                <p class="mt-4 text-xs text-slate-400">
+                <p class="mt-4 font-label text-label-sm text-light-on-surface-variant">
                   Pembayaran dilakukan setelah jadwal dikonfirmasi oleh admin melalui WhatsApp.
                 </p>
               </div>
@@ -1372,64 +1362,60 @@ export function initSuccessPage() {
       </p>
     `;
 
-  container.innerHTML = `
-    <div class="max-w-xl mx-auto">
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-md text-center">
-        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
+      container.innerHTML = `
+        <div class="max-w-xl mx-auto">
+          <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 sm:p-10 shadow-md text-center">
+            <div class="w-16 h-16 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center mx-auto mb-4">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
+            </div>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pemesanan Berhasil!</h1>
-        <p class="mt-2 text-sm text-slate-600">
-          Data pemesanan Anda telah kami terima. Segera konfirmasi melalui WhatsApp agar tim kami dapat memproses jadwal Anda.
-        </p>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Pemesanan Berhasil!</h1>
+            <p class="mt-2 font-body text-body-md text-light-on-surface-variant">
+              Data pemesanan Anda telah kami terima. Segera konfirmasi melalui WhatsApp agar tim kami dapat memproses jadwal Anda.
+            </p>
 
-        <!-- Kotak Kode Booking -->
-        <div class="mt-6 bg-teal-50 border border-teal-200 rounded-2xl p-4">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-teal-700">Kode Booking Anda</span>
-          <div class="mt-1.5 flex items-center justify-center gap-3 flex-wrap">
-            <span id="booking-code-text" class="text-xl sm:text-2xl font-extrabold tracking-wider text-slate-900 select-all">
-              ${escapeHTML(kodeBooking)}
-            </span>
-            <button
-              type="button"
-              id="btn-copy-code"
-              class="px-3 py-1 rounded-lg bg-white border border-teal-200 hover:bg-teal-100 text-teal-700 text-xs font-semibold transition-colors"
-            >
-              Salin
-            </button>
+            <!-- Kotak Kode Booking -->
+            <div class="mt-6 bg-light-secondary-container/60 border border-light-secondary/20 rounded-lg p-4">
+              <span class="block font-label text-label-sm uppercase tracking-wider text-light-on-secondary-container">Kode Booking Anda</span>
+              <div class="mt-1.5 flex items-center justify-center gap-3 flex-wrap">
+                <span id="booking-code-text" class="font-mono text-xl sm:text-2xl font-bold tracking-wider text-light-on-surface select-all">
+                  ${escapeHTML(kodeBooking)}
+                </span>
+                <button
+                  type="button"
+                  id="btn-copy-code"
+                  class="px-3.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-primary font-label text-label-sm transition-colors duration-state-change"
+                >
+                  Salin
+                </button>
+              </div>
+            </div>
+
+            ${detailRingkasanHTML}
+
+            <!-- Tombol Aksi -->
+            <div class="mt-8 space-y-3">
+              <a
+                href="${escapeHTML(waConfirmUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp hover:opacity-95 text-on-whatsapp font-label text-label-lg shadow-sm transition-opacity duration-state-change"
+              >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>Konfirmasi via WhatsApp</span>
+              </a>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a href="paket.html" class="flex-1 px-5 py-2.5 rounded-full border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  Lihat Paket Lain
+                </a>
+                <a href="index.html" class="flex-1 px-5 py-2.5 rounded-full border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  Kembali ke Beranda
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-
-        ${detailRingkasanHTML}
-
-        <!-- Tombol Aksi -->
-        <div class="mt-8 space-y-3">
-          <a
-            href="${escapeHTML(waConfirmUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base shadow-md shadow-emerald-500/20 transition-colors"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.92 11.92 0 005.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.07 21.84h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 01-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.46-4.45 9.88-9.91 9.88z"/>
-            </svg>
-            Konfirmasi via WhatsApp
-          </a>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a href="paket.html" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
-              Lihat Paket Lain
-            </a>
-            <a href="index.html" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
-              Kembali ke Beranda
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+      `;
 
   // Fitur salin kode booking
   const btnCopy = document.getElementById("btn-copy-code");
