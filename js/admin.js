@@ -967,7 +967,7 @@ export async function initAdminBookingPage() {
     tableWrapper.querySelectorAll('[data-action="detail"]').forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-id");
-        const found = semuaBooking.find((item) => item.id === id);
+        const found = semuaBooking.find((item) => String(item.id) === String(id));
         bukaModalDetail(found);
       });
     });
@@ -975,7 +975,7 @@ export async function initAdminBookingPage() {
     tableWrapper.querySelectorAll('[data-action="change-status"]').forEach((selectEl) => {
       selectEl.addEventListener("change", async () => {
         const id = selectEl.getAttribute("data-id");
-        const target = semuaBooking.find((item) => item.id === id);
+        const target = semuaBooking.find((item) => String(item.id) === String(id));
         if (!target) return;
 
         const statusLama = target.status;
@@ -986,7 +986,7 @@ export async function initAdminBookingPage() {
           const { error } = await supabase
             .from("bookings")
             .update({ status: statusBaru })
-            .eq("id", id);
+            .eq("id", target.id);
 
           if (error) throw error;
 
@@ -1482,7 +1482,7 @@ export async function initAdminPaketPage() {
     listWrapper.querySelectorAll('[data-action="edit"]').forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-id");
-        const found = semuaPaket.find((p) => p.id === id);
+        const found = semuaPaket.find((p) => String(p.id) === String(id));
         if (found) bukaModalPaket(found);
       });
     });
@@ -1491,7 +1491,7 @@ export async function initAdminPaketPage() {
     listWrapper.querySelectorAll('[data-action="toggle-active"]').forEach((btn) => {
       btn.addEventListener("click", async () => {
         const id = btn.getAttribute("data-id");
-        const found = semuaPaket.find((p) => p.id === id);
+        const found = semuaPaket.find((p) => String(p.id) === String(id));
         if (!found) return;
 
         const statusBaru = !found.is_active;
@@ -1501,7 +1501,7 @@ export async function initAdminPaketPage() {
           const { error } = await supabase
             .from("packages")
             .update({ is_active: statusBaru })
-            .eq("id", id);
+            .eq("id", found.id);
 
           if (error) throw error;
 
@@ -1522,7 +1522,7 @@ export async function initAdminPaketPage() {
     listWrapper.querySelectorAll('[data-action="delete"]').forEach((btn) => {
       btn.addEventListener("click", async () => {
         const id = btn.getAttribute("data-id");
-        const found = semuaPaket.find((p) => p.id === id);
+        const found = semuaPaket.find((p) => String(p.id) === String(id));
         if (!found) return;
 
         const yakin = window.confirm(
@@ -1532,10 +1532,13 @@ export async function initAdminPaketPage() {
 
         btn.disabled = true;
         try {
-          const { error } = await supabase.from("packages").delete().eq("id", id);
+          const { error } = await supabase
+            .from("packages")
+            .delete()
+            .eq("id", found.id);
           if (error) throw error;
 
-          semuaPaket = semuaPaket.filter((p) => p.id !== id);
+          semuaPaket = semuaPaket.filter((p) => String(p.id) !== String(found.id));
           showAdminToast(`Paket "${found.name}" berhasil dihapus.`);
           renderTabelPaket();
         } catch (err) {
