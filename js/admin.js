@@ -254,10 +254,10 @@ export function renderAdminLayout(
         <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800">
           <a href="dashboard.html" class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center text-white font-bold">
-              NT
+              BG
             </span>
             <div class="leading-tight">
-              <span class="block text-base font-bold">Nusantara<span class="text-teal-400">Trip</span></span>
+              <span class="block text-base font-bold">Bali Guide <span class="text-teal-400">Together</span></span>
               <span class="block text-[11px] text-slate-400">Panel Admin</span>
             </div>
           </a>

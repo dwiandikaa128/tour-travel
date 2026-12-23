@@ -62,9 +62,9 @@ export function renderNavbar(halamanAktif = "beranda") {
   if (!container) return;
 
   const menu = [
-    { id: "beranda", label: "Beranda", href: "index.html" },
-    { id: "paket", label: "Paket Wisata", href: "paket.html" },
-    { id: "kontak", label: "Kontak", href: "index.html#kontak" },
+    { id: "beranda", label: "Home", href: "index.html" },
+    { id: "paket", label: "Tour Packages", href: "paket.html" },
+    { id: "kontak", label: "Contact", href: "index.html#kontak" },
   ];
 
   const menuDesktopHTML = menu
@@ -92,12 +92,12 @@ export function renderNavbar(halamanAktif = "beranda") {
       <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
         <!-- Brand Logo -->
         <a href="index.html" class="flex items-center gap-gutter-sm group">
-          <div class="w-10 h-10 rounded-DEFAULT bg-light-primary flex items-center justify-center text-light-on-primary">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sailing</span>
+          <div class="w-10 h-10 rounded-DEFAULT bg-gradient-to-br from-light-secondary to-light-primary flex items-center justify-center text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">temple_hindu</span>
           </div>
           <div class="flex flex-col">
-            <span class="font-headline text-title-lg text-light-on-surface leading-none">NusantaraTrip</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Tour &amp; Travel Indonesia</span>
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">Bali Guide Together</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Explore Bali safely with local guides</span>
           </div>
         </a>
 
@@ -109,7 +109,7 @@ export function renderNavbar(halamanAktif = "beranda") {
         <!-- Tombol CTA Desktop & Hamburger Mobile -->
         <div class="flex items-center gap-gutter-sm">
           <a href="paket.html" class="hidden md:inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
-            <span class="font-label text-label-lg">Cari Paket</span>
+            <span class="font-label text-label-lg">Lihat Paket Tur</span>
           </a>
 
           <button
@@ -130,7 +130,7 @@ export function renderNavbar(halamanAktif = "beranda") {
         <nav class="flex flex-col gap-gutter-sm" aria-label="Navigasi Mobile">
           ${menuMobileHTML}
           <a href="paket.html" class="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full bg-light-primary text-light-on-primary">
-            <span class="font-label text-label-lg">Cari Paket</span>
+            <span class="font-label text-label-lg">Lihat Paket Tur</span>
           </a>
         </nav>
       </div>
@@ -158,7 +158,7 @@ export function renderFooter() {
   const tahunSekarang = new Date().getFullYear();
   const waLink = buatLinkWhatsApp(
     WA_NUMBER,
-    "Halo NusantaraTrip, saya ingin menanyakan informasi paket wisata."
+    "Hello Bali Guide Together, I would like to ask about safe guided tours in Bali."
   );
 
   container.innerHTML = `
@@ -166,42 +166,45 @@ export function renderFooter() {
       <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <div class="md:col-span-5 flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
-            <div class="w-9 h-9 rounded-DEFAULT bg-light-primary flex items-center justify-center text-light-on-primary">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sailing</span>
+            <div class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-light-secondary to-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">temple_hindu</span>
             </div>
-            <span class="font-headline text-title-lg text-light-on-surface">NusantaraTrip</span>
+            <span class="font-headline text-title-lg text-light-on-surface">Bali Guide Together</span>
           </div>
           <p class="font-body text-body-md text-light-on-surface-variant max-w-sm">
-            Layanan tour &amp; travel Indonesia yang mengutamakan kenyamanan, transparansi harga, dan pengalaman lokal autentik.
+            Explore Bali safely with certified local Balinese guides. Skip the stress of renting a scooter and support Bali's local community.
+          </p>
+          <p class="font-label text-label-sm text-light-on-surface-variant/80">
+            Jelajahi Bali dengan aman bersama pemandu lokal Bali.
           </p>
         </div>
 
         <div class="md:col-span-3 flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-md text-light-on-surface">Navigasi</h3>
+          <h3 class="font-title text-title-md text-light-on-surface">Navigation</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="index.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Beranda</a></li>
-            <li><a href="paket.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Semua Paket Wisata</a></li>
-            <li><a href="admin/login.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Portal Admin</a></li>
+            <li><a href="index.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Home (Beranda)</a></li>
+            <li><a href="paket.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Bali Tour Packages</a></li>
+            <li><a href="admin/login.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Admin Portal</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-4 flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-md text-light-on-surface">Hubungi Kami</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">Senin &ndash; Minggu, 08.00 &ndash; 21.00 WIB</p>
-          <p class="font-body text-body-md text-light-on-surface-variant">halo@nusantaratrip.id</p>
+          <h3 class="font-title text-title-md text-light-on-surface">Contact Us</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Daily, 08:00 &ndash; 21:00 WITA (Bali Time)</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">hello@baliguidetogether.com</p>
           <a href="${escapeHTML(waLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-secondary-container hover:underline">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
-            <span>Chat WhatsApp Resmi</span>
+            <span>Chat Official WhatsApp</span>
           </a>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl mt-10 pt-6 border-t border-light-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
         <p class="font-label text-label-sm text-light-on-surface-variant">
-          &copy; ${tahunSekarang} NusantaraTrip. Tour &amp; Travel Indonesia.
+          &copy; ${tahunSekarang} Bali Guide Together. Safe &amp; Ethical Bali Tours.
         </p>
         <p class="font-label text-label-sm text-light-on-surface-variant">
-          Harga transparan &middot; Pemandu lokal bersertifikat
+          No scooter risk &middot; Empowering local Balinese guides
         </p>
       </div>
     </footer>
@@ -217,7 +220,7 @@ export function renderFloatingWhatsApp() {
 
   const waUrl = buatLinkWhatsApp(
     WA_NUMBER,
-    "Halo NusantaraTrip, saya ingin konsultasi atau bertanya mengenai paket wisata."
+    "Hello Bali Guide Together, I would like to ask about guided Bali tours."
   );
 
   container.innerHTML = `
@@ -359,6 +362,16 @@ function renderPackageCard(pkg) {
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">
             ${deskripsiSingkat}
           </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="inline-flex items-center gap-1 font-label text-label-sm px-2.5 py-1 rounded-full bg-light-secondary-container/70 text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person_pin</span>
+              Local Guide Included
+            </span>
+            <span class="inline-flex items-center gap-1 font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">directions_car</span>
+              Hotel Pickup
+            </span>
+          </div>
         </div>
       </div>
       <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
@@ -384,12 +397,20 @@ function renderPackageCard(pkg) {
 export function initHomePage() {
   initPublicLayout("beranda");
 
-  // Isi tautan WhatsApp pada bagian kontak di beranda
+  // Isi tautan WhatsApp pada bagian kontak dan pendaftaran mitra di beranda
   const kontakWaBtn = document.getElementById("kontak-wa-btn");
   if (kontakWaBtn) {
     kontakWaBtn.href = buatLinkWhatsApp(
       WA_NUMBER,
-      "Halo NusantaraTrip, saya ingin berkonsultasi mengenai rencana liburan."
+      "Hello Bali Guide Together, I would like to consult about a Bali tour."
+    );
+  }
+
+  const partnerWaBtn = document.getElementById("partner-wa-btn");
+  if (partnerWaBtn) {
+    partnerWaBtn.href = buatLinkWhatsApp(
+      WA_NUMBER,
+      "Halo Bali Guide Together, saya pemandu lokal Bali dan tertarik untuk bergabung sebagai mitra pemandu."
     );
   }
 
@@ -460,8 +481,21 @@ export function initPackagesPage() {
 
   function isiOpsiDestinasi(paketList) {
     if (!destinationSelect) return;
+    const areaBaliBawaan = [
+      "Ubud",
+      "Nusa Penida",
+      "Kintamani",
+      "Uluwatu",
+      "Tanah Lot",
+      "Bedugul",
+      "Canggu",
+      "Bali Timur",
+    ];
+    const destinasiDb = paketList
+      .map((p) => (p.destination || "").trim())
+      .filter(Boolean);
     const destinasiUnik = Array.from(
-      new Set(paketList.map((p) => (p.destination || "").trim()).filter(Boolean))
+      new Set([...areaBaliBawaan, ...destinasiDb])
     ).sort((a, b) => a.localeCompare(b, "id"));
 
     const opsiHTML = destinasiUnik
@@ -471,7 +505,7 @@ export function initPackagesPage() {
       )
       .join("");
 
-    destinationSelect.innerHTML = `<option value="">Semua Destinasi</option>${opsiHTML}`;
+    destinationSelect.innerHTML = `<option value="">All Bali Areas (Semua Area)</option>${opsiHTML}`;
 
     if (initialDest && destinasiUnik.includes(initialDest)) {
       destinationSelect.value = initialDest;
@@ -481,6 +515,7 @@ export function initPackagesPage() {
   function terapkanFilter() {
     const kataKunci = (searchInput?.value || "").trim().toLowerCase();
     const destinasiDipilih = (destinationSelect?.value || "").trim();
+    const destLower = destinasiDipilih.toLowerCase();
 
     const hasil = semuaPaket.filter((pkg) => {
       const cocokNama =
@@ -489,7 +524,10 @@ export function initPackagesPage() {
         (pkg.destination || "").toLowerCase().includes(kataKunci) ||
         (pkg.short_description || "").toLowerCase().includes(kataKunci);
       const cocokDestinasi =
-        !destinasiDipilih || (pkg.destination || "").trim() === destinasiDipilih;
+        !destinasiDipilih ||
+        (pkg.destination || "").toLowerCase().includes(destLower) ||
+        (pkg.name || "").toLowerCase().includes(destLower) ||
+        (pkg.short_description || "").toLowerCase().includes(destLower);
       return cocokNama && cocokDestinasi;
     });
 
@@ -660,7 +698,7 @@ export function initDetailPage() {
         return;
       }
 
-      document.title = `${pkg.name} - NusantaraTrip`;
+      document.title = `${pkg.name} — Bali Guide Together`;
 
       const nama = escapeHTML(pkg.name);
       const destinasi = escapeHTML(pkg.destination || "Indonesia");
@@ -727,7 +765,7 @@ export function initDetailPage() {
 
       const waTanyaLink = buatLinkWhatsApp(
         WA_NUMBER,
-        `Halo NusantaraTrip, saya ingin bertanya tentang paket "${pkg.name}" (${pkg.destination}).`
+        `Hello Bali Guide Together, I would like to ask about the "${pkg.name}" (${pkg.destination}) guided tour in Bali.`
       );
 
       container.innerHTML = `
@@ -824,12 +862,20 @@ export function initDetailPage() {
 
               <dl class="mt-5 pt-5 border-t border-light-surface-container space-y-3 font-body text-body-md">
                 <div class="flex items-center justify-between">
-                  <dt class="text-light-on-surface-variant">Destinasi</dt>
+                  <dt class="text-light-on-surface-variant">Area Bali</dt>
                   <dd class="font-semibold text-light-on-surface">${destinasi}</dd>
                 </div>
                 <div class="flex items-center justify-between">
-                  <dt class="text-light-on-surface-variant">Durasi Wisata</dt>
+                  <dt class="text-light-on-surface-variant">Durasi Tur</dt>
                   <dd class="font-semibold text-light-on-surface">${durasi} Hari</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-light-on-surface-variant">Pemandu</dt>
+                  <dd class="font-semibold text-light-secondary">Termasuk pemandu lokal</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-light-on-surface-variant">Penjemputan</dt>
+                  <dd class="font-semibold text-light-on-surface">Penjemputan dari hotel</dd>
                 </div>
                 <div class="flex items-center justify-between">
                   <dt class="text-light-on-surface-variant">Konfirmasi</dt>
@@ -912,7 +958,7 @@ export function initBookingPage() {
         return;
       }
 
-      document.title = `Pesan ${pkg.name} - NusantaraTrip`;
+      document.title = `Book ${pkg.name} — Bali Guide Together`;
 
       const namaPaket = escapeHTML(pkg.name);
       const destinasi = escapeHTML(pkg.destination || "Indonesia");
@@ -936,10 +982,10 @@ export function initBookingPage() {
           <!-- Form Pemesanan -->
           <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/50 p-6 sm:p-8 shadow-sm">
             <div class="mb-6">
-              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Langkah Pemesanan</span>
-              <h1 class="mt-1 font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Lengkapi Data Pemesan</h1>
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Booking Step &middot; Langkah Pemesanan</span>
+              <h1 class="mt-1 font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Complete Your Booking</h1>
               <p class="mt-1.5 font-body text-body-md text-light-on-surface-variant">
-                Isi data di bawah ini dengan benar. Setelah dikirim, Anda akan mendapatkan kode booking untuk konfirmasi via WhatsApp.
+                Fill in your details below. After submitting, you will receive a booking code to confirm with our local Bali guide via WhatsApp.
               </p>
             </div>
 
@@ -1047,7 +1093,7 @@ export function initBookingPage() {
                 id="btn-submit-booking"
                 class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary hover:bg-light-primary-container disabled:bg-light-surface-dim disabled:cursor-not-allowed text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change"
               >
-                Kirim Pemesanan
+                Submit Booking (Kirim Pemesanan)
               </button>
             </form>
           </div>
@@ -1297,68 +1343,68 @@ export function initSuccessPage() {
     return;
   }
 
-  // Susun pesan WhatsApp yang terstruktur
+  // Susun pesan WhatsApp dalam Bahasa Inggris
   let pesanWA = "";
   if (ringkasan) {
     pesanWA = [
-      "Halo NusantaraTrip, saya ingin mengonfirmasi pemesanan paket wisata dengan detail berikut:",
+      "Hello Bali Guide Together, I would like to confirm my Bali guided tour booking:",
       "",
-      `Kode Booking: ${ringkasan.booking_code}`,
-      `Nama: ${ringkasan.customer_name}`,
-      `Paket: ${ringkasan.package_name}`,
-      `Tanggal Berangkat: ${formatTanggal(ringkasan.travel_date)}`,
-      `Jumlah Peserta: ${ringkasan.participants} orang`,
-      `Total Harga: ${formatRupiah(ringkasan.total_price)}`,
+      `Booking Code: ${ringkasan.booking_code}`,
+      `Name: ${ringkasan.customer_name}`,
+      `Tour Package: ${ringkasan.package_name}`,
+      `Travel Date: ${formatTanggal(ringkasan.travel_date)}`,
+      `Participants: ${ringkasan.participants} person(s)`,
+      `Total Price: ${formatRupiah(ringkasan.total_price)}`,
       "",
-      "Mohon informasi selanjutnya. Terima kasih!",
+      "Please let me know the next steps and hotel pickup details. Thank you!",
     ].join("\n");
   } else {
-    pesanWA = `Halo NusantaraTrip, saya ingin mengonfirmasi pemesanan saya dengan Kode Booking: ${kodeBooking}.`;
+    pesanWA = `Hello Bali Guide Together, I would like to confirm my Bali tour booking with Booking Code: ${kodeBooking}.`;
   }
 
   const waConfirmUrl = buatLinkWhatsApp(WA_NUMBER, pesanWA);
 
   const detailRingkasanHTML = ringkasan
     ? `
-      <dl class="mt-6 pt-6 border-t border-slate-100 space-y-3 text-sm text-left">
+      <dl class="mt-6 pt-6 border-t border-light-surface-container space-y-3 font-body text-body-md text-left">
         <div class="flex justify-between gap-4">
-          <dt class="text-slate-500">Nama Pemesan</dt>
-          <dd class="font-semibold text-slate-900 text-right">${escapeHTML(ringkasan.customer_name)}</dd>
+          <dt class="text-light-on-surface-variant">Guest Name</dt>
+          <dd class="font-semibold text-light-on-surface text-right">${escapeHTML(ringkasan.customer_name)}</dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="text-slate-500">Nomor WhatsApp</dt>
-          <dd class="font-semibold text-slate-900 text-right">${escapeHTML(ringkasan.phone)}</dd>
+          <dt class="text-light-on-surface-variant">WhatsApp Number</dt>
+          <dd class="font-semibold text-light-on-surface text-right">${escapeHTML(ringkasan.phone)}</dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="text-slate-500">Paket Wisata</dt>
-          <dd class="font-semibold text-slate-900 text-right">${escapeHTML(ringkasan.package_name)}</dd>
+          <dt class="text-light-on-surface-variant">Tour Package</dt>
+          <dd class="font-semibold text-light-on-surface text-right">${escapeHTML(ringkasan.package_name)}</dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="text-slate-500">Tanggal Berangkat</dt>
-          <dd class="font-semibold text-slate-900 text-right">${escapeHTML(formatTanggal(ringkasan.travel_date))}</dd>
+          <dt class="text-light-on-surface-variant">Travel Date</dt>
+          <dd class="font-semibold text-light-on-surface text-right">${escapeHTML(formatTanggal(ringkasan.travel_date))}</dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="text-slate-500">Jumlah Peserta</dt>
-          <dd class="font-semibold text-slate-900 text-right">${escapeHTML(ringkasan.participants)} orang</dd>
+          <dt class="text-light-on-surface-variant">Participants</dt>
+          <dd class="font-semibold text-light-on-surface text-right">${escapeHTML(ringkasan.participants)} person(s)</dd>
         </div>
-        <div class="flex justify-between gap-4 pt-3 border-t border-slate-100">
-          <dt class="font-bold text-slate-900">Total Estimasi Harga</dt>
-          <dd class="font-extrabold text-teal-700 text-base text-right">${escapeHTML(formatRupiah(ringkasan.total_price))}</dd>
+        <div class="flex justify-between gap-4 pt-3 border-t border-light-surface-container">
+          <dt class="font-bold text-light-on-surface">Estimated Total</dt>
+          <dd class="font-headline text-title-md text-light-primary tabular-nums text-right">${escapeHTML(formatRupiah(ringkasan.total_price))}</dd>
         </div>
         ${
           ringkasan.notes
             ? `
           <div class="pt-2">
-            <dt class="text-slate-500 mb-1">Catatan</dt>
-            <dd class="text-slate-700 bg-slate-50 rounded-xl p-3 text-xs">${escapeHTML(ringkasan.notes)}</dd>
+            <dt class="text-light-on-surface-variant mb-1">Notes</dt>
+            <dd class="text-light-on-surface bg-light-surface-container-low rounded-DEFAULT p-3 font-body text-body-md">${escapeHTML(ringkasan.notes)}</dd>
           </div>`
             : ""
         }
       </dl>
     `
     : `
-      <p class="mt-5 text-sm text-slate-600">
-        Simpan kode booking Anda di atas, lalu klik tombol di bawah untuk melakukan konfirmasi langsung dengan tim kami via WhatsApp.
+      <p class="mt-5 font-body text-body-md text-light-on-surface-variant">
+        Save your booking code above, then click the button below to confirm directly with our local Bali guide team via WhatsApp.
       </p>
     `;
 
@@ -1369,14 +1415,14 @@ export function initSuccessPage() {
               <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
             </div>
 
-            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Pemesanan Berhasil!</h1>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Booking Submitted!</h1>
             <p class="mt-2 font-body text-body-md text-light-on-surface-variant">
-              Data pemesanan Anda telah kami terima. Segera konfirmasi melalui WhatsApp agar tim kami dapat memproses jadwal Anda.
+              We have received your booking request. Please confirm via WhatsApp so our local Bali guide team can arrange your pickup.
             </p>
 
             <!-- Kotak Kode Booking -->
             <div class="mt-6 bg-light-secondary-container/60 border border-light-secondary/20 rounded-lg p-4">
-              <span class="block font-label text-label-sm uppercase tracking-wider text-light-on-secondary-container">Kode Booking Anda</span>
+              <span class="block font-label text-label-sm uppercase tracking-wider text-light-on-secondary-container">Your Booking Code</span>
               <div class="mt-1.5 flex items-center justify-center gap-3 flex-wrap">
                 <span id="booking-code-text" class="font-mono text-xl sm:text-2xl font-bold tracking-wider text-light-on-surface select-all">
                   ${escapeHTML(kodeBooking)}
@@ -1386,7 +1432,7 @@ export function initSuccessPage() {
                   id="btn-copy-code"
                   class="px-3.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-primary font-label text-label-sm transition-colors duration-state-change"
                 >
-                  Salin
+                  Copy
                 </button>
               </div>
             </div>
@@ -1402,14 +1448,14 @@ export function initSuccessPage() {
                 class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp hover:opacity-95 text-on-whatsapp font-label text-label-lg shadow-sm transition-opacity duration-state-change"
               >
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
-                <span>Konfirmasi via WhatsApp</span>
+                <span>Confirm via WhatsApp</span>
               </a>
               <div class="flex flex-col sm:flex-row gap-3">
                 <a href="paket.html" class="flex-1 px-5 py-2.5 rounded-full border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-                  Lihat Paket Lain
+                  Explore More Tours
                 </a>
                 <a href="index.html" class="flex-1 px-5 py-2.5 rounded-full border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-                  Kembali ke Beranda
+                  Back to Home
                 </a>
               </div>
             </div>
